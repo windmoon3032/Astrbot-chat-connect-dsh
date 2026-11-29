@@ -501,6 +501,12 @@ class DshBridge(Star):
                     if done <= last:
                         continue
                     session_id = path.parent.name
+                    if bool(self._cfg("notify_only_target", True)):
+                        target_session = self._session_override or str(
+                            self._cfg("session_id", "") or ""
+                        ).strip()
+                        if not target_session or session_id != target_session:
+                            continue
                     for turn in range(last + 1, done + 1):
                         text = self._turn_assistant_text(events, turn)
                         if not text:

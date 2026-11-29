@@ -130,6 +130,11 @@
         "type": "int",
         "description": "单轮最多发送几个文件",
         "default": 5
+      },
+      "notify_only_target": {
+        "type": "bool",
+        "description": "只为固定目标会话推送完成通知，避免其他会话刷屏",
+        "default": true
       }
     }
   }
